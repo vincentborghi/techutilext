@@ -8,18 +8,7 @@ function formatDate(isoStr) {
 }
 
 function formatSize(bytes) {
-  const num = Number(bytes || 0);
-  if (num < 1024) {
-    return `${num} B`;
-  }
-  const units = ["KB", "MB", "GB", "TB"];
-  let value = num / 1024;
-  let idx = 0;
-  while (value >= 1024 && idx < units.length - 1) {
-    value /= 1024;
-    idx++;
-  }
-  return `${value.toFixed(value >= 100 ? 0 : 1)} ${units[idx]}`;
+  return Number(bytes || 0).toLocaleString("en-US");
 }
 
 function escapeHtml(value) {
@@ -284,14 +273,14 @@ function buildPlainText(report) {
     }
     for (const d of block.dirs) {
       lines.push(
-        `DIR   ${"-".padStart(10, " ")}  ${formatDate(d.modified).padEnd(
+        `DIR   ${"-".padStart(13, " ")}  ${formatDate(d.modified).padEnd(
           16,
           " "
         )}  ${d.name}/`
       );
     }
     for (const f of block.files) {
-      const sz = formatSize(f.size).padStart(10, " ");
+      const sz = formatSize(f.size).padStart(13, " ");
       lines.push(
         `FILE  ${sz}  ${formatDate(f.modified).padEnd(16, " ")}  ${
           f.name
@@ -364,7 +353,7 @@ function buildStandaloneHtml(report) {
     .join("\n");
 
   const inlineCss =
-    "*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2328;background:#f6f8fa}.page-header{background:#fff;border-top:4px solid #f97316;border-bottom:1px solid #d8dee4;padding:16px 24px}.page-header h1{margin:0;font-size:18px}.report-meta{margin-top:4px;font-size:12.5px;color:#656d76;display:flex;gap:12px;flex-wrap:wrap}.report-meta a{color:#0969da;text-decoration:none}.toolbar{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid #d8dee4;padding:10px 24px;display:flex;gap:12px;align-items:center}#q{font:13.5px sans-serif;padding:7px 12px;width:380px;max-width:95vw;border:1px solid #d8dee4;border-radius:6px}#st{font-size:12.5px;color:#656d76}.listing{max-width:1400px;margin:18px auto 36px;padding:0 24px;display:flex;flex-direction:column;gap:14px}.blk{background:#fff;border:1px solid #d8dee4;border-radius:8px;overflow:hidden}.blk-header{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#f6f8fa;border-bottom:1px solid #eaeef2}a.hdr{color:#1f2328;font-weight:600;text-decoration:none}a.hdr:hover{color:#0969da;text-decoration:underline}.blk-count{margin-left:auto;font-size:12px;color:#656d76}.items-table{width:100%;border-collapse:collapse;font-size:13.5px}.items-table th{text-align:left;font-size:11.5px;text-transform:uppercase;color:#656d76;padding:6px 14px;border-bottom:1px solid #eaeef2}.items-table td{padding:6px 14px;border-bottom:1px solid #eaeef2}.items-table tr:last-child td{border-bottom:none}.items-table tbody tr:hover{background:#f6f8fa}.col-type{width:68px}.col-size{text-align:right;width:110px;white-space:nowrap}.col-date{width:155px;white-space:nowrap;color:#656d76}.col-author{width:210px;color:#656d76}.badge{display:inline-block;min-width:42px;text-align:center;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid transparent}.badge-dir{background:#fff7ed;color:#c2410c;border-color:#fed7aa}.badge-file{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}a.dir{color:#1f2328;font-weight:600;text-decoration:none}a.file{color:#0969da;text-decoration:none}a.dir:hover,a.file:hover{text-decoration:underline}.empty-msg{padding:10px 14px;color:#656d76;font-style:italic}.err-msg{padding:10px 14px;background:#ffebe9;color:#cf222e}";
+    "*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2328;background:#f6f8fa}.page-header{background:#fff;border-top:4px solid #f97316;border-bottom:1px solid #d8dee4;padding:16px 24px}.page-header h1{margin:0;font-size:18px}.report-meta{margin-top:4px;font-size:12.5px;color:#656d76;display:flex;gap:12px;flex-wrap:wrap}.report-meta a{color:#0969da;text-decoration:none}.toolbar{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid #d8dee4;padding:10px 24px;display:flex;gap:12px;align-items:center}#q{font:13.5px sans-serif;padding:7px 12px;width:380px;max-width:95vw;border:1px solid #d8dee4;border-radius:6px}#st{font-size:12.5px;color:#656d76}.listing{max-width:1400px;margin:18px auto 36px;padding:0 24px;display:flex;flex-direction:column;gap:14px}.blk{background:#fff;border:1px solid #d8dee4;border-radius:8px;overflow:hidden}.blk-header{display:flex;align-items:center;gap:10px;padding:9px 14px;background:#f6f8fa;border-bottom:1px solid #eaeef2}a.hdr{color:#1f2328;font-weight:600;text-decoration:none}a.hdr:hover{color:#0969da;text-decoration:underline}.blk-count{margin-left:auto;font-size:12px;color:#656d76}.items-table{width:100%;border-collapse:collapse;font-size:13.5px}.items-table th{text-align:left;font-size:11.5px;text-transform:uppercase;color:#656d76;padding:6px 14px;border-bottom:1px solid #eaeef2}.items-table td{padding:6px 14px;border-bottom:1px solid #eaeef2}.items-table tr:last-child td{border-bottom:none}.items-table tbody tr:hover{background:#f6f8fa}.col-type{width:68px}.col-size{text-align:right;width:130px;white-space:nowrap;font-variant-numeric:tabular-nums}.col-date{width:155px;white-space:nowrap;color:#656d76}.col-author{width:210px;color:#656d76}.badge{display:inline-block;min-width:42px;text-align:center;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid transparent}.badge-dir{background:#fff7ed;color:#c2410c;border-color:#fed7aa}.badge-file{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}a.dir{color:#1f2328;font-weight:600;text-decoration:none}a.file{color:#0969da;text-decoration:none}a.dir:hover,a.file:hover{text-decoration:underline}.empty-msg{padding:10px 14px;color:#656d76;font-style:italic}.err-msg{padding:10px 14px;background:#ffebe9;color:#cf222e}";
 
   const filterScript =
     'const q=document.getElementById("q"),st=document.getElementById("st"),blks=[...document.querySelectorAll(".blk")];function run(){const terms=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);let vis=0,tot=0;for(const b of blks){const dirTxt=(b.dataset.dir||"").toLowerCase(),lines=b.querySelectorAll(".ln");let bVis=0;for(const l of lines){tot++;const txt=dirTxt+" "+l.textContent.toLowerCase(),ok=!terms.length||terms.every(t=>txt.includes(t));l.style.display=ok?"":"none";if(ok){bVis++;vis++}}const dirMatch=!terms.length||terms.every(t=>dirTxt.includes(t));b.style.display=(bVis>0||(dirMatch&&lines.length===0))?"":"none"}st.textContent=terms.length?(vis+" / "+tot+" matching items"):(tot+" items")}q.addEventListener("input",run);run();';
