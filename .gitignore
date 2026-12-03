@@ -1,0 +1,47 @@
+# Chrome extension packaging and private keys
+*.crx
+*.pem
+*.zip
+*.xpi
+
+# Build outputs
+dist/
+build/
+out/
+web-ext-artifacts/
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage and caches
+coverage/
+.cache/
+.eslintcache
+.parcel-cache/
+.vite/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
