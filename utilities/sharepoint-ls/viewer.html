@@ -2,30 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>ls -lR - TechUtil</title>
+  <title>SharePoint Listing - TechUtil</title>
   <link rel="icon" href="../../icons/icon32.png">
   <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
   <header class="page-header">
-    <h1 id="report-title">Loading SharePoint listing...</h1>
+    <div class="header-main">
+      <img class="brand-icon" src="../../icons/icon32.png" alt="TechUtil" width="24" height="24">
+      <div class="header-text">
+        <h1 id="report-title">Loading SharePoint listing...</h1>
+        <div id="report-meta" class="report-meta"></div>
+      </div>
+    </div>
   </header>
 
-  <div class="bar">
+  <div class="toolbar">
     <input
       id="filter-input"
       type="search"
       placeholder="Filter by folder, file, date, or author..."
       autofocus
     >
-    <span id="status-count"></span>
-    <div class="bar-actions">
+    <span id="status-count" class="status-count"></span>
+    <div class="toolbar-actions">
+      <button id="toggle-all-btn" type="button">Collapse all</button>
       <button id="copy-text-btn" type="button">Copy text</button>
-      <button id="download-html-btn" type="button">Download HTML</button>
+      <button id="download-html-btn" type="button" class="btn-primary">Download HTML</button>
     </div>
   </div>
 
-  <main id="listing-container"></main>
+  <main id="listing-container" class="listing"></main>
 
   <script src="viewer.js"></script>
 </body>
