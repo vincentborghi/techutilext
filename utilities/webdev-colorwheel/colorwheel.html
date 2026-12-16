@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Color Wheel &amp; Palette - TechUtil</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="colorwheel.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <img src="../../icons/icon32.png" alt="TechUtil" width="24" height="24">
+      <div>
+        <h1>Color Wheel &amp; Palette</h1>
+        <p class="subtitle">Interactive HSL wheel, CSS formats, harmonies, 50-950 scale, and WCAG 2.1 contrast checker</p>
+      </div>
+      <div class="header-actions">
+        <button id="eyedropper-btn" type="button" class="btn" hidden>Pick from screen</button>
+        <button id="random-btn" type="button" class="btn">Random</button>
+        <button id="save-color-btn" type="button" class="btn btn-primary">Save to palette</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Top row: Picker + Formats -->
+    <div class="top-grid">
+      <section class="card picker-card">
+        <div class="card-header">
+          <h2>Color Wheel</h2>
+          <span id="hsl-readout" class="mono-muted"></span>
+        </div>
+        <div class="picker-body">
+          <div class="wheel-wrap">
+            <canvas id="color-wheel" width="260" height="260" aria-label="HSL color wheel"></canvas>
+            <div id="wheel-cursor" class="wheel-cursor"></div>
+          </div>
+
+          <div class="sliders">
+            <div class="slider-row">
+              <div class="slider-label">
+                <label for="lightness-slider">Lightness</label>
+                <span id="lightness-val" class="mono-val">53%</span>
+              </div>
+              <input id="lightness-slider" type="range" min="0" max="100" value="53">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label">
+                <label for="alpha-slider">Opacity</label>
+                <span id="alpha-val" class="mono-val">100%</span>
+              </div>
+              <input id="alpha-slider" type="range" min="0" max="100" value="100">
+            </div>
+
+            <div class="direct-input-row">
+              <label for="color-input">Parse color (HEX / RGB / HSL)</label>
+              <div class="parse-row">
+                <div id="current-swatch" class="swatch-preview"></div>
+                <input id="color-input" type="text" value="#f97316" spellcheck="false" placeholder="#f97316 or rgb(249,115,22)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card formats-card">
+        <div class="card-header">
+          <h2>CSS Formats</h2>
+          <span class="hint">Click any value to copy</span>
+        </div>
+        <div class="formats-list" id="formats-list"></div>
+
+        <div class="card-sub-header">
+          <h3>WCAG 2.1 Contrast Checker</h3>
+          <div class="compare-controls">
+            <label for="compare-color-picker">Against:</label>
+            <input id="compare-color-picker" type="color" value="#ffffff" title="Compare background color">
+            <input id="compare-color-hex" type="text" value="#ffffff" spellcheck="false" maxlength="7">
+            <button id="swap-colors-btn" type="button" class="btn-xs" title="Swap selected and compare colors">Swap</button>
+          </div>
+        </div>
+
+        <div class="contrast-grid" id="contrast-grid"></div>
+      </section>
+    </div>
+
+    <!-- Harmonies -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Color Harmonies</h2>
+        <span class="hint">Click a swatch to copy HEX (Shift+click to load on wheel)</span>
+      </div>
+      <div class="harmonies-grid" id="harmonies-grid"></div>
+    </section>
+
+    <!-- Tints & Shades Scale -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Shades &amp; Tints Scale (50 - 950)</h2>
+        <button id="copy-scale-css-btn" type="button" class="btn-xs">Copy CSS variables</button>
+      </div>
+      <div class="scale-strip" id="scale-strip"></div>
+    </section>
+
+    <!-- Saved Palette -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Saved Palette</h2>
+        <div class="card-header-actions">
+          <button id="copy-palette-css-btn" type="button" class="btn-xs">Copy CSS variables</button>
+          <button id="clear-palette-btn" type="button" class="btn-xs">Clear</button>
+        </div>
+      </div>
+      <div class="saved-palette" id="saved-palette"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="colorwheel.js"></script>
+</body>
+</html>

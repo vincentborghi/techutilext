@@ -2,7 +2,15 @@
 
 const MENU_ROOT_ID = "techutil-root";
 const MENU_SHAREPOINT_LS_ID = "sharepoint-ls";
+const MENU_WEBDEV_ID = "webdev-utils";
+const MENU_WEBDEV_RULER_ID = "webdev-ruler";
+const MENU_WEBDEV_COLORWHEEL_ID = "webdev-colorwheel";
 const MAX_STORED_REPORTS = 5;
+
+const UTILITY_PAGES = {
+  [MENU_WEBDEV_RULER_ID]: "utilities/webdev-ruler/ruler.html",
+  [MENU_WEBDEV_COLORWHEEL_ID]: "utilities/webdev-colorwheel/colorwheel.html"
+};
 
 function registerContextMenus() {
   chrome.contextMenus.removeAll(() => {
@@ -20,11 +28,44 @@ function registerContextMenus() {
       contexts: ["page", "link", "selection"],
       documentUrlPatterns: ["http://*/*", "https://*/*"]
     });
+
+    chrome.contextMenus.create({
+      id: MENU_WEBDEV_ID,
+      parentId: MENU_ROOT_ID,
+      title: "Webdev Utils",
+      contexts: ["page", "link", "selection"],
+      documentUrlPatterns: ["http://*/*", "https://*/*"]
+    });
+
+    chrome.contextMenus.create({
+      id: MENU_WEBDEV_RULER_ID,
+      parentId: MENU_WEBDEV_ID,
+      title: "CSS Length Ruler (px, em, ex...)",
+      contexts: ["page", "link", "selection"],
+      documentUrlPatterns: ["http://*/*", "https://*/*"]
+    });
+
+    chrome.contextMenus.create({
+      id: MENU_WEBDEV_COLORWHEEL_ID,
+      parentId: MENU_WEBDEV_ID,
+      title: "Color Wheel & Palette",
+      contexts: ["page", "link", "selection"],
+      documentUrlPatterns: ["http://*/*", "https://*/*"]
+    });
   });
 }
 
 chrome.runtime.onInstalled.addListener(registerContextMenus);
 chrome.runtime.onStartup.addListener(registerContextMenus);
+
+async function openUtilityPage(utilityId) {
+  const relPath = UTILITY_PAGES[utilityId];
+  if (!relPath) {
+    throw new Error(`Unknown utility page: ${utilityId}`);
+  }
+  const url = chrome.runtime.getURL(relPath);
+  await chrome.tabs.create({ url });
+}
 
 async function runSharePointLs(tabId) {
   let webAbsoluteUrl = null;
@@ -73,6 +114,13 @@ async function runSharePointLs(tabId) {
 }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (UTILITY_PAGES[info.menuItemId]) {
+    openUtilityPage(info.menuItemId).catch((err) => {
+      console.error("TechUtil: failed to open utility page:", err);
+    });
+    return;
+  }
+
   if (!tab || typeof tab.id !== "number") {
     return;
   }
@@ -125,6 +173,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message.type === "RUN_UTILITY") {
+    if (UTILITY_PAGES[message.utility]) {
+      openUtilityPage(message.utility)
+        .then(() => sendResponse({ ok: true }))
+        .catch((err) => sendResponse({ ok: false, error: err.message }));
+      return true;
+    }
+
     if (message.utility === MENU_SHAREPOINT_LS_ID) {
       chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
         const activeTab = tabs && tabs[0];

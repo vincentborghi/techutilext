@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CSS Length Ruler - TechUtil</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="ruler.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <img src="../../icons/icon32.png" alt="TechUtil" width="24" height="24">
+      <div>
+        <h1>CSS Length Ruler</h1>
+        <p class="subtitle">
+          Visual reference bars for CSS lengths (<span id="viewport-info"></span>)
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="controls-inner">
+      <div class="control-group">
+        <label for="unit-select">Unit</label>
+        <select id="unit-select">
+          <option value="px" selected>px (pixels)</option>
+          <option value="em">em (font size)</option>
+          <option value="rem">rem (root em)</option>
+          <option value="ex">ex (x-height)</option>
+          <option value="ch">ch (0-char width)</option>
+          <option value="pt">pt (points)</option>
+          <option value="mm">mm (millimeters)</option>
+          <option value="cm">cm (centimeters)</option>
+          <option value="vw">vw (viewport width)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="custom-value">Custom length</label>
+        <div class="input-with-unit">
+          <input
+            id="custom-value"
+            type="number"
+            step="any"
+            min="0"
+            value="224"
+            placeholder="e.g. 224"
+          >
+          <span id="custom-unit-label" class="unit-tag">px</span>
+        </div>
+      </div>
+
+      <div class="control-group" id="base-font-group">
+        <label for="base-font-size">Base font (em/ex/ch)</label>
+        <div class="input-with-unit">
+          <input
+            id="base-font-size"
+            type="number"
+            min="6"
+            max="72"
+            step="1"
+            value="16"
+          >
+          <span class="unit-tag">px</span>
+        </div>
+      </div>
+
+      <div class="control-group range-group">
+        <label>Scale (min / max / step)</label>
+        <div class="range-inputs">
+          <input id="scale-min" type="number" step="any" min="0" title="Minimum value">
+          <span class="sep">-</span>
+          <input id="scale-max" type="number" step="any" min="0" title="Maximum value">
+          <span class="sep">/</span>
+          <input id="scale-step" type="number" step="any" min="0.1" title="Step">
+          <button id="reset-scale-btn" type="button" title="Reset default scale for current unit">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content" id="measure-stage">
+    <section class="panel custom-panel">
+      <div class="panel-header">
+        <h2>Custom Length Preview</h2>
+        <div class="custom-meta">
+          <span id="custom-computed" class="computed-pill"></span>
+          <button id="copy-custom-btn" type="button" class="btn-small">Copy CSS</button>
+        </div>
+      </div>
+      <div class="bar-scroll">
+        <div class="bar-row custom-row">
+          <div id="custom-bar" class="ruler-bar custom-bar">
+            <span id="custom-bar-label" class="bar-inner-label">224px</span>
+          </div>
+          <span id="custom-bar-px" class="bar-px-note"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel scale-panel">
+      <div class="panel-header">
+        <h2 id="scale-title">Reference Scale: 50px to 1000px (step 50px)</h2>
+        <span class="hint">Click any bar to copy its CSS value</span>
+      </div>
+      <div class="bar-scroll">
+        <div id="bars-container" class="bars-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="ruler.js"></script>
+</body>
+</html>

@@ -11,11 +11,28 @@
     <h1>TechUtil</h1>
   </div>
 
-  <div class="list">
-    <button id="btn-sharepoint-ls" class="util-btn" type="button">
-      <span class="util-title">SharePoint: ls -lR (HTML)</span>
-      <span class="util-desc">Recursive listing of current site or library</span>
-    </button>
+  <div class="section">
+    <h2 class="section-title">SharePoint</h2>
+    <div class="list">
+      <button class="util-btn" type="button" data-utility="sharepoint-ls">
+        <span class="util-title">SharePoint: ls -lR (HTML)</span>
+        <span class="util-desc">Recursive listing of current site or library</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Webdev Utils</h2>
+    <div class="list">
+      <button class="util-btn" type="button" data-utility="webdev-ruler">
+        <span class="util-title">CSS Length Ruler</span>
+        <span class="util-desc">50-1000px bars, custom length, px/em/ex/rem...</span>
+      </button>
+      <button class="util-btn" type="button" data-utility="webdev-colorwheel">
+        <span class="util-title">Color Wheel &amp; Palette</span>
+        <span class="util-desc">HSL wheel, harmonies, shades, WCAG contrast</span>
+      </button>
+    </div>
   </div>
 
   <p id="popup-status" class="status"></p>
