@@ -8,8 +8,16 @@ const MENU_WEBDEV_COLORWHEEL_ID = "webdev-colorwheel";
 const MAX_STORED_REPORTS = 5;
 
 const UTILITY_PAGES = {
-  [MENU_WEBDEV_RULER_ID]: "utilities/webdev-ruler/ruler.html",
-  [MENU_WEBDEV_COLORWHEEL_ID]: "utilities/webdev-colorwheel/colorwheel.html"
+  [MENU_WEBDEV_RULER_ID]: {
+    path: "utilities/webdev-ruler/ruler.html",
+    width: 1220,
+    height: 820
+  },
+  [MENU_WEBDEV_COLORWHEEL_ID]: {
+    path: "utilities/webdev-colorwheel/colorwheel.html",
+    width: 1120,
+    height: 860
+  }
 };
 
 function registerContextMenus() {
@@ -59,12 +67,18 @@ chrome.runtime.onInstalled.addListener(registerContextMenus);
 chrome.runtime.onStartup.addListener(registerContextMenus);
 
 async function openUtilityPage(utilityId) {
-  const relPath = UTILITY_PAGES[utilityId];
-  if (!relPath) {
+  const cfg = UTILITY_PAGES[utilityId];
+  if (!cfg) {
     throw new Error(`Unknown utility page: ${utilityId}`);
   }
-  const url = chrome.runtime.getURL(relPath);
-  await chrome.tabs.create({ url });
+  const url = chrome.runtime.getURL(cfg.path);
+  await chrome.windows.create({
+    url,
+    type: "normal",
+    width: cfg.width,
+    height: cfg.height,
+    focused: true
+  });
 }
 
 async function runSharePointLs(tabId) {
